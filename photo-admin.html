@@ -121,6 +121,10 @@
     const $ = id => document.getElementById(id);
     const loginView = $("loginView"), panelView = $("panelView");
 
+    const withTimeout = (p, ms = 15000) =>
+      Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+
+
     // ---------- sign in / out ----------
     $("loginForm").addEventListener("submit", async e => {
       e.preventDefault();
@@ -190,9 +194,9 @@
           const thumb = await resize(file, 600, 0.72);
           const full = await fitFull(file);
           const id = doc(collection(db, "photos")).id;
-          await setDoc(doc(db, "photosFull", id), { data: full });
+          await withTimeout(setDoc(doc(db, "photosFull", id), { data: full }), 30000);
           try {
-            await setDoc(doc(db, "photos", id), { thumb, caption, createdAt: serverTimestamp() });
+            await withTimeout(setDoc(doc(db, "photos", id), { thumb, caption, createdAt: serverTimestamp() }), 30000);
           } catch (err) {
             await deleteDoc(doc(db, "photosFull", id)).catch(() => {});
             throw err;
@@ -203,10 +207,11 @@
         $("files").value = ""; $("caption").value = "";
         loadList();
       } catch (err) {
+        console.error(err);
         st.className = "status error";
         st.textContent = done
           ? `Uploaded ${done}, then stopped. Try the rest again.`
-          : "Upload failed. Check that you are signed in with your own account and the Firestore rules are published.";
+          : "Upload failed (" + (err.code || err.message) + "). Make sure the Firestore database is created in Firebase and the rules are published with your User UID.";
       }
       btn.disabled = false;
     });
@@ -216,7 +221,7 @@
       const list = $("list"), st = $("listStatus");
       list.innerHTML = ""; st.textContent = "Loading…";
       try {
-        const snap = await getDocs(query(collection(db, "photos"), orderBy("createdAt", "desc"), limit(120)));
+        const snap = await withTimeout(getDocs(query(collection(db, "photos"), orderBy("createdAt", "desc"), limit(120))));
         st.textContent = snap.empty ? "No photos yet. Add your first photo above." : "";
         snap.docs.forEach(d => {
           const p = d.data();
@@ -243,7 +248,7 @@
         });
       } catch (err) {
         st.className = "status error";
-        st.textContent = "Could not load photos. Refresh the page and try again.";
+        st.textContent = "Could not load photos (" + (err.code || err.message) + "). Make sure the Firestore database is created in Firebase, then refresh.";
       }
     }
   </script>
