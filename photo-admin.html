@@ -69,6 +69,11 @@
 <body>
   <div class="wrap">
 
+    <section id="loadError" class="card" hidden>
+      <h1>Photo Admin</h1>
+      <p class="status error">The page could not load Firebase. Open <strong>/js/firebase-config.js</strong> on your site. If it shows "Page not found", upload that file inside the js folder and deploy again. If it opens, check that it has your real Firebase values.</p>
+    </section>
+
     <section id="loginView" class="card" hidden>
       <h1>Photo Admin</h1>
       <form id="loginForm">
@@ -241,6 +246,15 @@
         st.textContent = "Could not load photos. Refresh the page and try again.";
       }
     }
+  </script>
+  <script>
+    setTimeout(function () {
+      var login = document.getElementById("loginView");
+      var panel = document.getElementById("panelView");
+      if (login.hidden && panel.hidden) {
+        document.getElementById("loadError").hidden = false;
+      }
+    }, 4000);
   </script>
 </body>
 </html>
