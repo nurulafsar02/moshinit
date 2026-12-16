@@ -4,12 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Basic SEO -->
-<meta name="author" content="Mohsin">
+
   <meta name="google-site-verification" content="google-site-verification: google0f777cce3cff7402.html" />
   <meta name="google-site-verification" content="HD7wGOIQhblRQinzkesW_XRPgwulWra5ejoygbKeLKU" />
-<title>
-Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Developer
-</title>
+
+  <title>Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Developer</title>
   <meta name="description"
     content="Mohsin is a web developer and creative designer building modern, responsive websites. Explore projects, skills, and contact information." />
   <meta name="keywords"
@@ -38,6 +37,19 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
   <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./websites.html" />
+  <!-- Added: makes clickable portfolio items keep their original colours -->
+  <style>
+    .gallery-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      /* Added: fixes the cards collapsing to zero width inside the flex grid */
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  </style>
 </head>
 
 <body>
@@ -222,6 +234,7 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
 
           <div class="grid">
             <div class="grid-item logo-design">
+              <a href="./photography.html" class="gallery-link">
               <div class="gallery-image">
                 <img src="./img/portfolio/port1.jpg" alt="" />
                 <div class="img-overlay">
@@ -234,31 +247,36 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
                   </div>
                 </div>
               </div>
+              </a>
             </div>
             <div class="grid-item webdev">
+              <a href="./websites.html" class="gallery-link">
               <div class="gallery-image">
                 <img src="./img/portfolio/port2.png" alt="" />
                 <div class="img-overlay">
                   <div class="plus"></div>
                   <div class="img-description">
                     <h3>Web Development</h3>
-                    <h5>View Demo</h5>
+                    <div><h1>travel Hut</h1></div>
                   </div>
                 </div>
               </div>
+              </a>
             </div>
             <div class="grid-item ui webdev">
-              <div class="gallery-image">
-                <img src="./img/portfolio/port3.png" alt="" />
-                <div class="img-overlay">
-                  <div class="plus"></div>
-                  <div class="img-description">
-                    <h3>Web Design</h3>
-                    <h5>View Demo</h5>
-                  </div>
-                </div>
-              </div>
-            </div>
+  <a href="./websites.html" class="gallery-link">
+    <div class="gallery-image">
+      <img src="./img/portfolio/port3.png" alt="Web design project" />
+      <div class="img-overlay">
+        <div class="plus"></div>
+        <div class="img-description">
+          <h3>Web Design</h3>
+          <h5>View Demo</h5>
+        </div>
+      </div>
+    </div>
+  </a>
+</div>
             <div class="grid-item ui">
               <div class="gallery-image">
                 <img src="./img/portfolio/port4.png" alt="" />
@@ -320,6 +338,7 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
               </div>
             </div>
             <div class="grid-item ui webdev">
+              <a href="./websites.html" class="gallery-link">
               <div class="gallery-image">
                 <img src="./img/portfolio/port9.png" alt="" />
                 <div class="img-overlay">
@@ -330,6 +349,7 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
                   </div>
                 </div>
               </div>
+              </a>
             </div>
           </div>
           <div class="more-folio">
@@ -474,6 +494,7 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
                 <div class="blog-info">
                   <h5 class="blog-date">August,09 2023</h5>
                   <h5 class="blog-user">
+                  </h5>
                 </div>
                 <h3 class="title-sm">My Photography</h3>
                 <p class="blog-text">
@@ -496,6 +517,7 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
                 <div class="blog-info">
                   <h5 class="blog-date">August, 10 2023</h5>
                   <h5 class="blog-user">
+                  </h5>
                 </div>
                 <h3 class="title-sm">My Favorite Food</h3>
                 <p class="blog-text">
@@ -518,6 +540,7 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
                 <div class="blog-info">
                   <h5 class="blog-date">Jun, 12 2023</h5>
                   <h5 class="blog-user">
+                  </h5>
                 </div>
                 <h3 class="title-sm">My Favorite dis</h3>
                 <p class="blog-text">
@@ -704,6 +727,8 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
 
             <textarea class="massageboxforEmail" name="message" placeholder="Message" required></textarea>
 
+            <p id="form-status" style="margin-bottom:10px;"></p>
+
             <button type="submit" class="btn">Send Message</button>
 
           </form>
@@ -807,8 +832,6 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
               </a></span>
 
           </p>
-         <p> Official portfolio of Nurul Afsar Moshin, Web Developer, Frontend Developer, and Air Ticketing Reservation Officer. Explore projects, skills, experience, and contact information.
-           </p>
         </div>
 
         <div class="followme-wrap">
@@ -849,6 +872,40 @@ Nurul Afsar Moshin – Air Ticketing Reservation Officer | Web Designer & Develo
   <script src="./js/isotope.pkgd.min.js"></script>
   <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
   <script src="./js/app.js"></script>
+
+  <!-- Added: sends the contact form in the background, no redirect to Web3Forms page -->
+  <script>
+    const contactForm = document.querySelector(".contact-form");
+    const statusMsg = document.getElementById("form-status");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = contactForm.querySelector("button[type=submit]");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(contactForm)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          statusMsg.textContent = "Thank you! Your message was sent.";
+          contactForm.reset();
+        } else {
+          statusMsg.textContent = "Something went wrong. Please try again.";
+        }
+      } catch (err) {
+        statusMsg.textContent = "Network error. Please try again.";
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Send Message";
+    });
+  </script>
 </body>
 
 </html>

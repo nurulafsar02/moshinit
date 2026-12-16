@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Websites | Nurul Afsar Moshin</title>
+  <meta name="description" content="Websites designed and developed by Nurul Afsar Moshin." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #111;
+      color: #fff;
+      padding: 24px;
+    }
+
+    .top { max-width: 1100px; margin: 0 auto 32px; }
+    .top h1 { margin-top: 12px; font-size: 2rem; }
+    .top p { color: #aaa; margin-top: 6px; }
+    .back { color: #aaa; text-decoration: none; }
+    .back:hover { color: #fff; }
+
+    .sites {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .site {
+      background: #1c1c1c;
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .site:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    }
+    .site img,
+    .thumb {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #2b2b2b, #444);
+    }
+    .info { padding: 16px; }
+    .info p { color: #aaa; margin-top: 6px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a href="./index.html#portfolio" class="back">← Back to Portfolio</a>
+    <h1>All Websites I Made</h1>
+    <p>Click any website to open it.</p>
+  </header>
+
+  <main class="sites">
+
+    <!-- Replace each href="#" with the live website link -->
+
+    <a class="site" href="#" target="_blank" rel="noopener">
+      <img src="/img/websites/travelhutwebsite ss.png" alt="Travel Hut" />
+      <div class="info">
+        <h3>Travel Hut</h3>
+        <p>Hotel booking website</p>
+      </div>
+    </a>
+
+   
+
+    <a class="site" href="https://keyrinbangladeshi.netlify.app/" target="_blank" rel="noopener">
+<!-- > -->
+      <img src="/img/websites/Screenshot_2.png" alt="Keyring Bangladeshi" />
+      <div class="info">
+        <h3>Keyring Bangladeshi</h3>
+        <p>Custom name keyring website</p>
+      </div>
+    </a>
+
+    <a class="site" href="#" target="_blank" rel="noopener">
+      <img src="./img/portfolio/zainun.png" alt="Zainun Luxury Perfumes" />
+      <div class="info">
+        <h3>Zainun Luxury Perfumes</h3>
+        <p>Perfume store website</p>
+        <!-- <a href=""></a> -->
+      </div>
+    </a>
+
+ <a class="site" href="#" target="_blank" rel="noopener">
+      <img src="./img/portfolio/safara.png" alt="Safara Aviation" />
+      <div class="info">
+        <h3>Safara Aviation</h3>
+        <p>Air ticketing website</p>
+      </div>
+    </a>
+    
+
+    <!-- To add another website, copy one <a class="site">...</a> block above -->
+
+  </main>
+</body>
+</html>
