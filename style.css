@@ -2308,10 +2308,21 @@ header .circle {
 
 /* End Responsive */
 
-/* Added: keeps the pulse ring centred on the orange circle at every screen width */
+/* Added: round contact button + pulse ring, same size and centred on every screen (desktop and mobile) */
 .back-wrap1 {
   width: fit-content;
+  line-height: 0;
+}
+.back1 {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  flex: none;
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 0 14px 2px rgba(16, 1, 115, 0.55);
 }
 .back-wrap1:before {
+  width: 100%;
+  height: 100%;
   left: 50%;
 }
