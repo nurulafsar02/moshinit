@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography | Nurul Afsar Moshin</title>
+  <meta name="description" content="Photography by Nurul Afsar Moshin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1b1b1d;
+      --panel: #26262a;
+      --text: #f3efe9;
+      --muted: #a39d94;
+      --accent: #f77500;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+    body.no-scroll { overflow: hidden; }
+
+    .top { max-width: 1200px; margin: 0 auto 28px; }
+    .back { color: var(--muted); text-decoration: none; }
+    .back:hover, .back:focus-visible { color: var(--text); }
+    .top h1 { margin-top: 14px; font-size: 2.2rem; font-weight: 600; }
+    .top p { color: var(--muted); margin-top: 4px; }
+    .follow {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .follow:focus-visible, .back:focus-visible, .photo:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    .gallery { max-width: 1200px; margin: 0 auto; columns: 260px; column-gap: 14px; }
+    .photo {
+      display: block;
+      width: 100%;
+      margin: 0 0 14px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--panel);
+      cursor: zoom-in;
+      break-inside: avoid;
+    }
+    .photo img { width: 100%; display: block; }
+
+    .message { max-width: 1200px; margin: 40px auto; color: var(--muted); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(10, 10, 11, .96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 24px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox img { max-width: 100%; max-height: 80vh; border-radius: 6px; }
+    .lightbox p { margin-top: 12px; color: var(--muted); text-align: center; }
+    .lb-btn {
+      position: absolute;
+      border: 0;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .lb-btn:hover, .lb-btn:focus-visible { background: var(--accent); outline: none; }
+    .lb-close { top: 12px; right: 12px; }
+    .lb-prev { left: 12px; top: 50%; }
+    .lb-next { right: 12px; top: 50%; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a href="./index.html#portfolio" class="back">← Back to Portfolio</a>
+    <h1>Photography</h1>
+    <p>Moments I captured through my lens.</p>
+    <a class="follow" href="https://www.instagram.com/afsar_moshin/" target="_blank" rel="noopener">Follow on Instagram</a>
+  </header>
+
+  <p class="message" id="message">Loading photos…</p>
+  <main class="gallery" id="gallery"></main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
+    <img id="lbImg" alt="" />
+    <p id="lbCaption"></p>
+  </div>
+
+  <script type="module">
+    import { db } from "./js/firebase-config.js";
+    import { collection, query, orderBy, limit, getDocs, doc, getDoc }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const gallery = document.getElementById("gallery");
+    const message = document.getElementById("message");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+    let photos = [];
+    let current = 0;
+
+    async function load() {
+      try {
+        const snap = await getDocs(query(collection(db, "photos"), orderBy("createdAt", "desc"), limit(120)));
+        photos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (!photos.length) {
+          message.textContent = "No photos yet. New photos will appear here soon.";
+          return;
+        }
+        message.hidden = true;
+        photos.forEach((p, i) => {
+          const btn = document.createElement("button");
+          btn.className = "photo";
+          btn.type = "button";
+          const img = document.createElement("img");
+          img.src = p.thumb;
+          img.alt = p.caption || "Photograph";
+          img.loading = "lazy";
+          btn.appendChild(img);
+          btn.addEventListener("click", () => openPhoto(i));
+          gallery.appendChild(btn);
+        });
+      } catch (err) {
+        message.textContent = "The photos could not load. Check your connection and refresh the page.";
+      }
+    }
+
+    async function openPhoto(i) {
+      current = i;
+      const p = photos[i];
+      lbImg.src = p.thumb;
+      lbImg.alt = p.caption || "Photograph";
+      lbCaption.textContent = p.caption || "";
+      lightbox.hidden = false;
+      document.body.classList.add("no-scroll");
+      document.getElementById("lbClose").focus();
+      try {
+        const full = await getDoc(doc(db, "photosFull", p.id));
+        if (current === i && full.exists()) lbImg.src = full.data().data;
+      } catch (err) { /* the small version stays on screen */ }
+    }
+
+    function closePhoto() {
+      lightbox.hidden = true;
+      document.body.classList.remove("no-scroll");
+    }
+    function step(d) { openPhoto((current + d + photos.length) % photos.length); }
+
+    document.getElementById("lbClose").addEventListener("click", closePhoto);
+    document.getElementById("lbPrev").addEventListener("click", () => step(-1));
+    document.getElementById("lbNext").addEventListener("click", () => step(1));
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) closePhoto(); });
+    document.addEventListener("keydown", e => {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") closePhoto();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+
+    load();
+  </script>
+</body>
+</html>
