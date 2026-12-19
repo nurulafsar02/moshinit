@@ -122,11 +122,14 @@
     const lbImg = document.getElementById("lbImg");
     const lbCaption = document.getElementById("lbCaption");
     let photos = [];
+    const withTimeout = (p, ms = 15000) =>
+      Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+
     let current = 0;
 
     async function load() {
       try {
-        const snap = await getDocs(query(collection(db, "photos"), orderBy("createdAt", "desc"), limit(120)));
+        const snap = await withTimeout(getDocs(query(collection(db, "photos"), orderBy("createdAt", "desc"), limit(120))));
         photos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         if (!photos.length) {
           message.textContent = "No photos yet. New photos will appear here soon.";
@@ -146,7 +149,7 @@
           gallery.appendChild(btn);
         });
       } catch (err) {
-        message.textContent = "The photos could not load. Check your connection and refresh the page.";
+        message.textContent = "The photos could not load. Check your connection, make sure the Firestore database is created in Firebase, then refresh the page.";
       }
     }
 
